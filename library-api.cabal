@@ -1,0 +1,38 @@
+cabal-version:       >=1.10
+name:                library-api
+version:             0.1.0.0
+author:              You
+synopsis:            Simple REST API for a book library (Scotty)
+description:         Demo project: a small JSON REST API built with Scotty.
+license:             MIT
+build-type:          Simple
+
+library
+  hs-source-dirs:    src
+  exposed-modules:   Lib
+  build-depends:     base       >=4.7  && <5,
+                     text       >=1.2  && <2.1,
+                     containers >=0.5  && <0.7,
+                     aeson      >=1.4  && <2.2
+  default-language:  Haskell2010
+
+executable library-api
+  main-is:           Main.hs
+  hs-source-dirs:    app
+  build-depends:     base       >=4.7  && <5,
+                     library-api,
+                     scotty     >=0.12 && <0.21,
+                     aeson      >=1.4  && <2.2,
+                     text       >=1.2  && <2.1,
+                     stm        >=2.4  && <2.6,
+                     http-types >=0.12 && <0.13
+  default-language:  Haskell2010
+
+test-suite tests
+  type:              exitcode-stdio-1.0
+  main-is:           Spec.hs
+  hs-source-dirs:    test
+  build-depends:     base        >=4.7  && <5,
+                     library-api,
+                     hspec      >=2.7  && <2.12
+  default-language:  Haskell2010
